@@ -10,9 +10,22 @@
     <h1>Task Tracker</h1>
 
     <div id="taskContainer">
-        <input  type="text" id="taskInput" placeholder="Enter a new task...">
-        <button id="addTaskBtn">Add Task</button>
+        <input type="text" id="taskInput" placeholder="Enter a new task...">
+        <button id="addTaskBtn" type="button">Add Task</button>
     </div>
+
+    <div id="filterWrapper">
+        <button id="filterToggleBtn" type="button">Filter</button>
+        <button id="removeFilterBtn" type="button" class="hidden">Remove filter</button>
+
+        <div id="filterMenu" class="hidden">
+            <button type="button" class="filter-option active-filter" data-filter="all">All</button>
+            <button type="button" class="filter-option" data-filter="active">Active</button>
+            <button type="button" class="filter-option" data-filter="completed">Completed</button>
+            <button type="button" class="filter-option" data-filter="skipped">Skipped</button>
+        </div>
+    </div>
+
     <ul id="taskList"></ul>
 
     <script src="./index.js"></script>
