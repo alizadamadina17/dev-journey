@@ -5,7 +5,9 @@ const taskList = document.getElementById('taskList');
 const filterToggleBtn = document.getElementById('filterToggleBtn');
 const filterMenu = document.getElementById('filterMenu');
 const removeFilterBtn = document.getElementById('removeFilterBtn');
+const clearCompletedBtn = document.getElementById('clearCompletedBtn');
 const filterButtons = document.querySelectorAll('.filter-option');
+const taskCounter = document.getElementById('taskCounter');
 
 // Variable to keep track of the current filter state, initialized to 'all' to show all tasks by default
 let currentFilter = 'all';
@@ -19,6 +21,17 @@ function saveTasks() {
         skipped: li.classList.contains('skipped')
     }));
     localStorage.setItem('tasks', JSON.stringify(tasks));
+}
+
+function updateCounter() {
+    const allItems = taskList.querySelectorAll('li');
+    const completedCount = taskList.querySelectorAll('li.done').length;
+    const remainingCount = allItems.length - completedCount;
+
+    const taskWord = remainingCount === 1 ? 'task' : 'tasks';
+    taskCounter.textContent = completedCount > 0
+        ? `${remainingCount} ${taskWord} left · ${completedCount} completed`
+        : `${remainingCount} ${taskWord} left`;
 }
 
 function applyFilter() {
@@ -74,6 +87,7 @@ function renderTask(task) {
         }
         saveTasks();
         applyFilter();
+        updateCounter();
     });
 
     skipBtn.addEventListener('click', (event) => {
@@ -84,12 +98,14 @@ function renderTask(task) {
         }
         saveTasks();
         applyFilter();
+        updateCounter();
     });
 
     deleteBtn.addEventListener('click', (event) => {
         event.stopPropagation();
         li.remove();
         saveTasks();
+        updateCounter();
     });
 
     li.appendChild(span);
@@ -105,6 +121,7 @@ function addTask() {
     renderTask({ text: taskText, done: false, skipped: false });
     saveTasks();
     applyFilter();
+    updateCounter();
     taskInput.value = '';
 }
 
@@ -114,6 +131,7 @@ function loadTasks() {
     const tasks = saved ? JSON.parse(saved) : [];
     tasks.forEach(task => renderTask(task));
     applyFilter();
+    updateCounter();
 }
 
 // Toggle the collapsible filter menu
@@ -133,6 +151,14 @@ filterButtons.forEach(btn => {
 removeFilterBtn.addEventListener('click', () => {
     currentFilter = 'all';
     applyFilter();
+});
+
+clearCompletedBtn.addEventListener('click', () => {
+    const completedItems = taskList.querySelectorAll('li.done');
+    completedItems.forEach(li => li.remove());
+    saveTasks();
+    applyFilter();
+    updateCounter();
 });
 
 // Event listeners for adding tasks when the button is clicked or when the Enter key is pressed

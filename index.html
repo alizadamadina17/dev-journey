@@ -17,6 +17,7 @@
     <div id="filterWrapper">
         <button id="filterToggleBtn" type="button">Filter</button>
         <button id="removeFilterBtn" type="button" class="hidden">Remove filter</button>
+        <button id="clearCompletedBtn" type="button">Clear Completed</button>
 
         <div id="filterMenu" class="hidden">
             <button type="button" class="filter-option active-filter" data-filter="all">All</button>
@@ -24,6 +25,8 @@
             <button type="button" class="filter-option" data-filter="completed">Completed</button>
             <button type="button" class="filter-option" data-filter="skipped">Skipped</button>
         </div>
+
+        <p id="taskCounter">0 tasks left</p>
     </div>
 
     <ul id="taskList"></ul>
