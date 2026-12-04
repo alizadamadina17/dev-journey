@@ -2,6 +2,7 @@
 const taskInput = document.getElementById('taskInput');
 const addTaskBtn = document.getElementById('addTaskBtn');
 const taskList = document.getElementById('taskList');
+const emptyState = document.getElementById('emptyState');
 const filterToggleBtn = document.getElementById('filterToggleBtn');
 const filterMenu = document.getElementById('filterMenu');
 const removeFilterBtn = document.getElementById('removeFilterBtn');
@@ -34,6 +35,31 @@ function updateCounter() {
         : `${remainingCount} ${taskWord} left`;
 }
 
+function updateEmptyState() {
+    const allItems = Array.from(taskList.querySelectorAll('li'));
+    const totalCount = allItems.length;
+    const visibleCount = allItems.filter(li => li.style.display !== 'none').length;
+
+    if (totalCount === 0) {
+        emptyState.textContent = 'No tasks yet. Add one above to get started.';
+        emptyState.classList.remove('hidden');
+        return;
+    }
+
+    if (visibleCount === 0) {
+        const messages = {
+            active: 'No active tasks right now.',
+            completed: 'No completed tasks yet.',
+            skipped: 'No skipped tasks right now.'
+        };
+        emptyState.textContent = messages[currentFilter] || 'No matching tasks.';
+        emptyState.classList.remove('hidden');
+        return;
+    }
+
+    emptyState.classList.add('hidden');
+}
+
 function applyFilter() {
     const taskItems = taskList.querySelectorAll('li');
 
@@ -59,6 +85,8 @@ function applyFilter() {
     filterButtons.forEach(button => {
         button.classList.toggle('active-filter', button.dataset.filter === currentFilter);
     });
+
+    updateEmptyState();
 }
 
 // Function to render a task in the task list , create a list item, add a span for the task text, and a delete button
@@ -105,6 +133,7 @@ function renderTask(task) {
         event.stopPropagation();
         li.remove();
         saveTasks();
+        applyFilter();
         updateCounter();
     });
 

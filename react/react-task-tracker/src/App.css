@@ -1,0 +1,257 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top, #1d1433 0%, #0e0a18 65%, #090611 100%);
+  color: #f3efff;
+  min-height: 100vh;
+  padding: 44px 16px;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+h1 {
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f7f3ff;
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  background: rgba(28, 20, 49, 0.88);
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+input[type="text"] {
+  flex: 1;
+  background: #120d22;
+  color: #f7f3ff;
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]::placeholder {
+  color: #9b8ec2;
+}
+
+input[type="text"]:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
+}
+
+form button[type="submit"] {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+form button[type="submit"]:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.38);
+}
+
+form button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+/* Filter and action bar */
+main > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+main > div button {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: #150f26;
+  color: #cfc4f0;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  border-radius: 9px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+main > div button:hover:not(:disabled) {
+  background: rgba(139, 92, 246, 0.22);
+  color: #ffffff;
+}
+
+main > div button:disabled {
+  background: rgba(139, 92, 246, 0.32);
+  color: #ffffff;
+  border-color: #c084fc;
+  font-weight: 600;
+  cursor: default;
+}
+
+main > div button:last-child {
+  margin-left: auto;
+  background: rgba(168, 85, 247, 0.14);
+  color: #e9d5ff;
+  border-color: rgba(192, 132, 252, 0.32);
+}
+
+main > div button:last-child:hover {
+  background: rgba(168, 85, 247, 0.26);
+}
+
+/* Counter */
+main > p {
+  margin-top: 12px;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+  color: #b7a8df;
+}
+
+/* Task list */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(27, 19, 47, 0.9);
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+li:hover {
+  background: rgba(36, 25, 62, 0.95);
+  border-color: rgba(192, 132, 252, 0.36);
+  transform: translateY(-1px);
+}
+
+li span {
+  flex: 1;
+  text-align: left;
+  font-size: 0.96rem;
+  color: #f5f0ff;
+  word-break: break-word;
+}
+
+li button {
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+/* First action button = Skip/Unskip, second = Delete */
+li button:first-of-type {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+li button:first-of-type:hover {
+  background: rgba(245, 158, 11, 0.26);
+}
+
+li button:last-of-type {
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+li button:last-of-type:hover {
+  background: rgba(239, 68, 68, 0.26);
+}
+
+li button:active {
+  transform: scale(0.96);
+}
+
+/* Status styles */
+li.done {
+  background: rgba(34, 197, 94, 0.08);
+  border-color: rgba(74, 222, 128, 0.32);
+}
+
+li.done span {
+  text-decoration: line-through;
+  color: #9ca3af;
+  opacity: 0.72;
+}
+
+li.done::after {
+  content: "DONE";
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+
+li.skipped {
+  background: rgba(245, 158, 11, 0.09);
+  border-color: rgba(251, 191, 36, 0.38);
+}
+
+li.skipped span {
+  color: #fde68a;
+  opacity: 0.95;
+}
+
+li.skipped::after {
+  content: "SKIPPED";
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+
+li.skipped button:first-of-type {
+  background: rgba(245, 158, 11, 0.28);
+  border-color: #fbbf24;
+  color: #fef3c7;
+}

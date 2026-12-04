@@ -317,3 +317,15 @@ h1 {
 .hidden {
     display: none !important;
 }
+
+#emptyState {
+    max-width: 560px;
+    margin: 14px auto 0;
+    padding: 20px 16px;
+    text-align: center;
+    font-size: 0.92rem;
+    color: #b7a8df;
+    background: rgba(24, 17, 42, 0.72);
+    border: 1px dashed rgba(167, 139, 250, 0.28);
+    border-radius: 12px;
+}
